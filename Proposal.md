@@ -78,18 +78,17 @@ Work incrementally
 
 > How can we help promote your project? How else could we help?
 
-- Hosting of DBMS for testing purposes for other existing backends, namely Oracle and SQLite, and perhaps MonetDB
-- Testing on OS X
-
 
 ## Dissemination
 
 > How will you ensure that your work is available to the widest number of people? How will host your code so that others can contribute?
 
-The work will be continuously uploaded to GitHub, tested with Travis-CI and AppVeyor (and of course r-hub as it becomes available), and released to CRAN at the end of the project.  GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way.  Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project.
+The work will be continuously uploaded to GitHub, tested with Travis-CI and AppVeyor (and of course r-hub as it becomes available), and released to CRAN at the end of the project.  GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way.  Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project.  Furthermore, important design discussions will be discussed on the R-SIG-DB mailing list and on GitHub.
 
 > What open source license will you use?
 
 The existing licensing model will be maintained (LGPL for `DBI` and `DBItest`, GPL for the DBI backends).
 
 > How will you publicise your work? We encourage you to plan at least two blog posts to the R consortium blog: once to announce the project, and one to write up what you achieved.
+
+The most important artifact will be the written DBI specification, derived from the centralized DBI testing code, in the form of an R package vignette and submitted to the "R journal" or a similar venue.  If funding allows, I'll be happy to present the work at the useR! conference.  Two blog posts for the R consortium blog will complement this.
