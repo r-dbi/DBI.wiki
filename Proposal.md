@@ -81,6 +81,8 @@ Work incrementally
 
 > How can we help promote your project? How else could we help?
 
+- Establish contact with other database vendors who wish to implement a DBI backend, or establish full DBI consistency or otherwise improve an existing backend.
+
 
 ## Dissemination
 
