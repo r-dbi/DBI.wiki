@@ -62,6 +62,9 @@ Work incrementally
 - Hardware failure
     - Reserve funds/warranty for replacement of broken equipment
     - Frequent push to GitHub and backup to external storage
+- Software defects in upstream dependencies (rather unlikely)
+    - Work with upstream maintainers on resolving the issues
+    - Implement workarounds or document deficiencies for stable versions
 
 
 ## Help requested
