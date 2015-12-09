@@ -40,7 +40,7 @@ The work can be conceptually divided into two parts:
 1. Finalization of the DBI specification, and creation/finalization of a corresponding centralized test.
 2. Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
 
-The two parts influence each other, therefore the timeline below can be only a rough outline.  Each week in the timeline corresponds to 12-16 hours worked.
+The two parts influence each other, therefore the timeline below can be only a rough outline.  Each week in the timeline corresponds to 12-16 hours worked, which allows for some flexibility when implementing the project.
 
 
 ### Week 1-2: Setup
@@ -60,17 +60,18 @@ The two parts influence each other, therefore the timeline below can be only a r
 - Automated tests on Linux, Windows and OS X
 
 
-### Week 6-8: DBI and DBItest
+### Week 6-9: DBI and DBItest
 
 - Finalize the design of the DBI in underspecified areas
     - Fix open GitHub issues in `DBI`
 - Implement desired DBI design in the `DBItest` package
     - Fix open GitHub issues in `DBItest`
     - Specification = documentation of tester functions
-- Work close with the maintainers of other existing backends towards full DBI consistency, planning CRAN release after week 18
+- Check of reverse CRAN dependencies
+- Work close with the maintainers of other existing backends towards full DBI consistency, planning CRAN release close to the end of the project
 
 
-### Week 9-11: MySQL
+### Week 10-13: MySQL
 
 - Fix open GitHub issues in `RMySQL`
 - Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
@@ -78,30 +79,26 @@ The two parts influence each other, therefore the timeline below can be only a r
 - Communicate `RMySQL` as role model for other backends
 
 
-### Week 12-14: PostgreSQL
+### Week 14-17: PostgreSQL
 
 - Fix open GitHub issues in `RPostgres`
 - Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
 - Check of reverse CRAN dependencies
 
 
-### Week 15-17: SQLite
+### Week 18-21: SQLite
 
 - Fix open GitHub issues in `RSQLite`
 - Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
 - Check of reverse CRAN dependencies
 
 
-### Week 18-20: Dissemination
+### Week 22-24: Dissemination
 
+- Stabilization
 - CRAN release, jointly with the maintainers of other existing backends
 - Full written DBI specification
 - Final blog post
-
-
-### Week 21-24
-
-- Stabilization
 - Reserve for unexpected problems with any of the DBI backends, DBMS, or continuous integration systems involved
 
 
