@@ -1,0 +1,30 @@
+digraph {
+  dplyr -> RODBC;
+  BatchJobs -> RODBC [style=dashed];
+  archivist -> RODBC;
+  biglm -> RODBC;
+  Alice -> RODBC;
+  Bob -> RODBC;
+  Bob -> dplyr;
+  Charlie -> RODBC;
+  RODBC -> ODBC;
+  ODBC -> MySQL;
+  ODBC -> Postgres;
+  ODBC -> SQLite [style=dashed];
+  subgraph cluster_dbms {
+    label = "DBMS";
+    SQLite; MySQL; Postgres;
+  }
+  subgraph cluster_backends {
+    label = "Interfaces";
+    RODBC; ODBC;
+  }
+  subgraph cluster_packages {
+    label = "R packages";
+    dplyr; archivist; biglm; BatchJobs;
+  }
+  subgraph cluster_users {
+    label = "R scripts";
+    Alice; Bob; Charlie;
+  }
+}
