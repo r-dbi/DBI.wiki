@@ -136,7 +136,6 @@ The two parts influence each other, therefore the timeline below can be only a r
 > What can we do to help you?
 
 - Payment for work
-- Laptop computer
 - **No** licensing fees expected (using only open-source OS and DBMS)
 
 > If you need money, how much? How will you spend it? We expect that most of the budget will be on people, but we will consider funding travel and equipment if you have good justification.
