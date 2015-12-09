@@ -6,7 +6,15 @@
 
 Getting data in and out of R is a minor but very important part of a statistician's or data scientist's work.  Ideally, the data are packaged as R package (@nycflights13, @lahman); however, in the majority of cases one has to deal with third-party data sources.  Using a database for storing and retrieving data is often the only feasible option with today's ever-growing data.  Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite (@RSQLite), MySQL (@RSQLite), PostgreSQL (@RPostgreSQL), or MonetDB (@MonetDB.R), and proprietary like Oracle (@ROracle) or Microsoft SQL Server (@RSQLServer).  All of the examples above are so-called *DBI backends*.
 
-DBI is R's native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (@DBI).  A common interface is helpful for both users and backend implementers.  Users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and gain a large base of potential users right from the start.  DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via other DBMS interfaces such as ODBC, JDBC or OLE DB.
+DBI is R's native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (@DBI).  A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
+
+![Figure 1: No common interface](no-interface.svg)
+
+With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and gain a large base of potential users right from the start.  One such interface is ODBC, and the `RODBC` package (@RODBC) offers an interface.  However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via other DBMS interfaces such as ODBC, JDBC or OLE DB (compare Figure 2 and Figure 3).
+
+![Figure 2: ODBC-only interface](odbc-interface.svg)
+
+![Figure 3: DBI interface](dbi-interface.svg)
 
 > This section should include a brief summary of existing work, such as other packages.
 
