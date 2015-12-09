@@ -35,34 +35,86 @@ A clean and testable specification of DBI, and its implementation in existing DB
 
 > How are you going to solve the problem? Include the concrete actions you will take and an estimated timeline.
 
-Work incrementally
-    - Fix issues in existing backends
-    - Fix one DBI issue, then update backends
+The work can be conceptually divided into two parts:
 
+1. Finalization of the DBI specification, and creation/finalization of a corresponding centralized test.
+2. Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
+
+The two parts influence each other, therefore the timeline below can be only a rough outline.  Each week in the timeline corresponds to 12-16 hours worked.
+
+
+### Week 1-2: Setup
+
+- Initial blog post
 - Contact maintainers of reverse dependencies
-- Discuss design issues on R-SIG-DB and GitHub
-- Finalize the design of the DBI in underspecified areas
+- Discuss important design issues on R-SIG-DB and GitHub
     - Date, time and timestamp variables
     - Parametrized queries
     - Schemas
-    - Fix other open issues in DBI
-- Define and document a testable DBI specification
-    - Fix open issues in `DBItest`
+
+
+### Week 3-5: Baseline
+
+- Resolve known technical issues with existing DBI backends
+    - Example: Connectivity and character problems on some operating systems
+- Automated tests on Linux, Windows and OS X
+
+
+### Week 6-8: DBI and DBItest
+
+- Finalize the design of the DBI in underspecified areas
+    - Fix open GitHub issues in `DBI`
+- Implement desired DBI design in the `DBItest` package
+    - Fix open GitHub issues in `DBItest`
     - Specification = documentation of tester functions
-- revdep check
-- Improve existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable
-    - Fix open issues in existing backends
-    - Role model for other backends
-- Work with and guide the maintainers of other existing backends towards full DBI consistency
+- Work close with the maintainers of other existing backends towards full DBI consistency, planning CRAN release after week 18
+
+
+### Week 9-11: MySQL
+
+- Fix open GitHub issues in `RMySQL`
+- Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
+- Check of reverse CRAN dependencies
+- Communicate `RMySQL` as role model for other backends
+
+
+### Week 12-14: PostgreSQL
+
+- Fix open GitHub issues in `RPostgres`
+- Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
+- Check of reverse CRAN dependencies
+
+
+### Week 15-17: SQLite
+
+- Fix open GitHub issues in `RSQLite`
+- Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
+- Check of reverse CRAN dependencies
+
+
+### Week 18-20: Dissemination
+
+- CRAN release, jointly with the maintainers of other existing backends
+- Full written DBI specification
+- Final blog post
+
+
+### Week 21-24
+
+- Stabilization
+- Reserve for unexpected problems with any of the DBI backends, DBMS, or continuous integration systems involved
+
 
 > What are likely failure modes and how will you recover from them?
 
 - Lacking cooperation on behalf of maintainers of dependent packages
-    - Proposal for follow-up project(s).
+    - Proposal for follow-up project(s)
+- Lacking cooperation on behalf of the reporters of GitHub issues
+    - Consider issue resolved
 - Hardware failure
     - Reserve funds/warranty for replacement of broken equipment
     - Frequent push to GitHub and backup to external storage
-- Software defects in upstream dependencies (rather unlikely)
+- Software defects in upstream dependencies (unlikely)
     - Work with upstream maintainers on resolving the issues
     - Implement workarounds or document deficiencies for stable versions
 
