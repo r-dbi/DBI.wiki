@@ -10,7 +10,7 @@ DBI is R's native *DataBase Interface*: a set of virtual functions declared in t
 
 > This section should include a brief summary of existing work, such as other packages.
 
-The contract for DBI's virtual functions is defined only in their R documentation, this definition is often imprecise.  The `DBItest` package (@DBItest) is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases.  Among other topics, the tests cover:
+The contract for DBI's virtual functions is defined only in their R documentation, this definition is often imprecise.  The `DBItest` package (@DBItest) is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance.  Among other topics, the tests cover:
 
 - Behavior and return values of the DBI functions
 - Data type transformation and preservation
@@ -28,11 +28,7 @@ Perfect consistency will be difficult to achieve due, e.g., the level of support
 
 > What will solving the problem enable?
 
-A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R.
-
-- Authoritative and sustainable definition of DBI, easy to enhance or modify
-- Consistent and stable access to a variety of data sources, increasing productivity whenever database access is required
-- Simplify implementation of new, fully DBI-compatible backends
+A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R.  The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to update the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New fully DBI-compatible backends can also be implemented test-driven from scratch.  Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
 
 
 ## Plan
