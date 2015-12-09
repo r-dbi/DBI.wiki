@@ -1,0 +1,41 @@
+digraph {
+  dplyr -> DBI;
+  dplyr -> RODBC [style=dashed];
+  BatchJobs -> DBI;
+  archivist -> DBI;
+  DBI -> RSQLite;
+  DBI -> RMySQL;
+  DBI -> RPostgres;
+  biglm -> DBI;
+  biglm -> RODBC;
+  Alice -> DBI;
+  Bob -> DBI;
+  Bob -> dplyr;
+  Charlie -> RODBC;
+  RSQLite -> SQLite;
+  RMySQL -> MySQL;
+  RPostgres -> Postgres;
+  RODBC -> ODBC;
+  ODBC -> MySQL;
+  ODBC -> Postgres;
+  subgraph cluster_dbms {
+    label = "DBMS";
+    labelloc = "b";
+    SQLite; MySQL; Postgres;
+  }
+  subgraph cluster_backends {
+    label = "Interfaces";
+    labelloc = "b";
+    RSQLite; RMySQL; RPostgres; ODBC;
+  }
+  subgraph cluster_packages {
+    label = "R packages";
+    labelloc = "b";
+    dplyr; archivist; biglm; BatchJobs;
+  }
+  subgraph cluster_users {
+    label = "R users";
+    labelloc = "t";
+    Alice; Bob; Charlie;
+  }
+}
