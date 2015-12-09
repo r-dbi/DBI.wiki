@@ -8,13 +8,13 @@ Getting data in and out of R is a minor but very important part of a statisticia
 
 DBI is R's native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (@DBI).  A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
 
-![Figure 1: No common interface](no-interface.svg)
+![Figure 1: No common interface](no-interface.png)
 
 With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and gain a large base of potential users right from the start.  One such interface is ODBC, and the `RODBC` package (@RODBC) offers an interface.  However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via other DBMS interfaces such as ODBC, JDBC or OLE DB (compare Figure 2 and Figure 3).
 
-![Figure 2: ODBC-only interface](odbc-interface.svg)
+![Figure 2: ODBC-only interface](odbc-interface.png)
 
-![Figure 3: DBI interface](dbi-interface.svg)
+![Figure 3: DBI interface](dbi-interface.png)
 
 > This section should include a brief summary of existing work, such as other packages.
 
