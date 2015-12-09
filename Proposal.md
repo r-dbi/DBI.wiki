@@ -95,3 +95,14 @@ The existing licensing model will be maintained (LGPL for `DBI` and `DBItest`, G
 > How will you publicise your work? We encourage you to plan at least two blog posts to the R consortium blog: once to announce the project, and one to write up what you achieved.
 
 The most important artifact will be the written DBI specification, derived from the centralized DBI testing code, in the form of an R package vignette and submitted to the "R journal" or a similar venue.  If funding allows, I'll be happy to present the work at the useR! conference.  Two blog posts for the R consortium blog will complement this.
+
+
+## About the author
+
+...
+
+
+## Open questions
+
+- DBMS hosting?
+- Testing different DBMS versions?
