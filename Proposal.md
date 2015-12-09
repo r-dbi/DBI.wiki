@@ -60,7 +60,7 @@ Work incrementally
 - Lacking cooperation on behalf of maintainers of dependent packages
     - Proposal for follow-up project(s).
 - Hardware failure
-    - Warranty on the equipment
+    - Reserve funds/warranty for replacement of broken equipment
     - Frequent push to GitHub and backup to external storage
 
 
