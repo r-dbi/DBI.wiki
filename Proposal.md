@@ -12,7 +12,7 @@ DBI is R's native *DataBase Interface*: a set of virtual functions declared in t
 
 Figure 1: No common interface
 
-With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and gain a large base of potential users right from the start.  Examples are ODBC, JDBC, or OLE DB; e.g., the `RODBC` package (@RODBC) offers ODBC access from R.  However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (compare Figure 2 and Figure 3).
+With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start.  Examples are ODBC, JDBC, or OLE DB; e.g., the `RODBC` package (@RODBC) offers ODBC access from R.  However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (compare Figure 2 and Figure 3).
 
 ![Figure 2: ODBC-only interface](odbc-interface.png)
 
@@ -39,11 +39,11 @@ Using this package for currently existing backends to SQLite, MySQL and PostgreS
 
 Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `dplyr` (@dplyr), `biglm` (@biglm), or `TSdbi` (@TSdbi), as well as for the casual user.  Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
 
-Perfect consistency will be difficult to achieve due, e.g., the level of support for the `boolean` or `timestamp` data type varies between DBMS.  Perhaps the main challenge is to define DBI in a way so that it can be implemented for as many DBMS as possible, with as few inconsistencies as possible, offering good support for R's basic data types.  Recently, the `DBI` package has seen a few modifications towards a more simplistic and robust design, which faciliates achieving consistency.
+Perfect consistency will be difficult to achieve, e.g., the level of support for the `boolean` or `timestamp` data type varies between DBMS.  DBI should be defined so that it allows implementing backends to as many DBMS as possible, with as few inconsistencies as possible, offering good support for R's basic data types.  Recently, the `DBI` package has seen a few modifications towards a more simplistic and robust design, which is helpful in that process.
 
 > What will solving the problem enable?
 
-A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R.  The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to update the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New fully DBI-compatible backends can also be implemented test-driven from scratch.  Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
+A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R, for both end users and package authors.  The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to modify the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New fully DBI-compatible backends implemented from scratch gain access to a comprehensive test suite which is usable right from the start.  Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
 
 
 ## Plan
@@ -55,7 +55,7 @@ The work can be conceptually divided into two parts:
 1. Finalization of the DBI specification, and creation/finalization of a corresponding centralized test.
 2. Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
 
-The two parts influence each other, therefore the timeline below can be only a rough outline.  Each week in the timeline corresponds to 12-16 hours worked, which allows for some flexibility when implementing the project.
+The two parts influence each other, therefore the timeline below can only be a rough outline.  Each week in the timeline corresponds to 12-16 hours worked, which allows for some flexibility when implementing the project.
 
 
 ### Week 1-2: Setup
@@ -126,7 +126,12 @@ The two parts influence each other, therefore the timeline below can be only a r
 - Hardware failure
     - Reserve funds/warranty for replacement of broken equipment
     - Frequent push to GitHub and backup to external storage
-- Software defects in upstream dependencies (unlikely)
+
+Unlikely:
+
+- Lacking community support
+    - The packages involved seem to be very popular
+- Software defects in upstream dependencies
     - Work with upstream maintainers on resolving the issues
     - Implement workarounds or document deficiencies for stable versions
 
