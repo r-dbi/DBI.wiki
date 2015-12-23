@@ -73,6 +73,7 @@ The two parts influence each other, therefore the timeline below can only be a r
 - Resolve known technical issues with existing DBI backends
     - Example: Connectivity and character problems on some operating systems
 - Automated tests on Linux, Windows and OS X
+    - Preferably, the automated tests should use the new r-hub infrastructure sponsored by the R consortium.  Database support (MySQL and Postgres) does not seem to be part of the r-hub proposal, but can be contributed in the scope of this project.  Gábor Csardi, who is implementing r-hub, has signaled interest in including database support in r-hub.
 
 
 ### Week 6-9: DBI, DBItest, and RKazam
@@ -127,6 +128,8 @@ The two parts influence each other, therefore the timeline below can only be a r
 - Hardware failure
     - Reserve funds/warranty for replacement of broken equipment
     - Frequent push to GitHub and backup to external storage
+- Failure to add database support to r-hub
+    - Fallback to Travis-CI and Appveyor, which already offer support for MySQL and Postgres out of the box
 
 Unlikely:
 
@@ -157,7 +160,7 @@ Based on the timeline and the feature description, I'd like to ask for USD 50'00
 
 > How will you ensure that your work is available to the widest number of people? How will host your code so that others can contribute?
 
-The work will be continuously uploaded to GitHub, tested with Travis-CI and AppVeyor (and of course r-hub as it becomes available), and released to CRAN at the end of the project.  GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way.  Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project.  Furthermore, important design discussions will be discussed on the R-SIG-DB mailing list and on GitHub.
+The work will be continuously uploaded to GitHub, tested on r-hub (subject to availability, fallback to Travis-CI and AppVeyor), and released to CRAN at the end of the project.  GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way.  Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project.  Furthermore, important design discussions will be discussed on the R-SIG-DB mailing list and on GitHub.
 
 > What open source license will you use?
 
