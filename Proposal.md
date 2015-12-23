@@ -55,7 +55,7 @@ The work can be conceptually divided into two parts:
 1. Finalization of the DBI specification, and creation/finalization of a corresponding centralized test.
 2. Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
 
-The two parts influence each other, therefore the timeline below can only be a rough outline.  Each week in the timeline corresponds to 12-16 hours worked, which allows for some flexibility when implementing the project.
+The two parts influence each other, therefore the timeline below can only be a rough outline.  Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
 
 
 ### Week 1-2: Setup
@@ -140,12 +140,12 @@ Unlikely:
 
 > What can we do to help you?
 
-- Payment for work
-- **No** licensing fees expected (using only open-source OS and DBMS)
+I'd like to ask for financial support for the implementation of the project and for attending one conference to present the results.  Only open-source operating systems and DBMS will be used on site, therefore no licensing fees are expected.
+
 
 > If you need money, how much? How will you spend it? We expect that most of the budget will be on people, but we will consider funding travel and equipment if you have good justification.
 
-- 30k distributed over six months, including equipment
+Based on the timeline and the feature description, I'd like to ask for USD 50'000 to cover the implementation costs.  It would be great if 20% could be paid up front, 40% after week 13 (implementation of `RMySQL` backend), and the rest upon finalization and approval of the project.  I will provide the equipment, and reserve a part of the up-front payment to cover potential costs for replacement/repair.  It would be great to present the work at an R conference (e.g., useR! 2017), I'd also like to ask for reimbursement of the conference fee, accomodation, and transportation (approx. USD 1'500).
 
 > How can we help promote your project? How else could we help?
 
@@ -164,7 +164,7 @@ The existing licensing model will be maintained (LGPL for `DBI` and `DBItest`, G
 
 > How will you publicise your work? We encourage you to plan at least two blog posts to the R consortium blog: once to announce the project, and one to write up what you achieved.
 
-The most important artifact will be the written DBI specification, derived from the centralized DBI testing code, in the form of an R package vignette and submitted to the "R journal" or a similar venue.  If funding allows, I'll be happy to present the work at the useR! conference.  Two blog posts for the R consortium blog will complement this.
+The most important artifact will be the written DBI specification, derived from the centralized DBI testing code, in the form of an R package vignette and submitted to the "R journal" or a similar venue.  If funding allows, I'll be happy to present the work at the useR! (or a similar) conference.  Two blog posts for the R consortium blog will complement this.
 
 
 ## About the author
