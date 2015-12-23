@@ -43,7 +43,7 @@ Perfect consistency will be difficult to achieve, e.g., the level of support for
 
 > What will solving the problem enable?
 
-A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R, for both end users and package authors.  The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to modify the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New fully DBI-compatible backends implemented from scratch gain access to a comprehensive test suite which is usable right from the start.  Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
+A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R, for both end users and package authors.  The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to modify the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New DBI backends do not need to be implemented from scratch anymore: A fully DBI-compatible boilerplate package (`RKazam`) will be created, with placeholders to be filled in by the backend implementer.  Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
 
 
 ## Plan
@@ -52,7 +52,7 @@ A clean and testable specification of DBI, and its implementation in existing DB
 
 The work can be conceptually divided into two parts:
 
-1. Finalization of the DBI specification, and creation/finalization of a corresponding centralized test.
+1. Finalization of the DBI specification, and creation/finalization of a corresponding centralized test, and a boilerplate for DBI backends.
 2. Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
 
 The two parts influence each other, therefore the timeline below can only be a rough outline.  Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
@@ -75,7 +75,7 @@ The two parts influence each other, therefore the timeline below can only be a r
 - Automated tests on Linux, Windows and OS X
 
 
-### Week 6-9: DBI and DBItest
+### Week 6-9: DBI, DBItest, and RKazam
 
 - Finalize the design of the DBI in underspecified areas
     - Fix open GitHub issues in `DBI`
@@ -84,6 +84,7 @@ The two parts influence each other, therefore the timeline below can only be a r
     - Specification = documentation of tester functions
 - Check of reverse CRAN dependencies
 - Work close with the maintainers of other existing backends towards full DBI consistency, planning CRAN release close to the end of the project
+- Implement the `RKazam` boilerplate package
 
 
 ### Week 10-13: MySQL
