@@ -3,6 +3,7 @@ digraph {
   dplyr -> RMySQL;
   dplyr -> RPostgres;
   dplyr -> RODBC;
+  dplyr -> bigrquery;
   BatchJobs -> RSQLite;
   archivist -> RSQLite;
   archivist -> RMySQL;
@@ -14,6 +15,7 @@ digraph {
   biglm -> RODBC;
   Alice -> RSQLite;
   Alice -> RMySQL;
+  Alice -> bigrquery;
   Bob -> RPostgres;
   Bob -> dplyr;
   Charlie -> RODBC;
@@ -23,20 +25,22 @@ digraph {
   RODBC -> ODBC;
   ODBC -> MySQL;
   ODBC -> Postgres;
+  ODBC -> BigQuery;
+  bigrquery -> BigQuery;
   subgraph cluster_dbms {
     label = "DBMS";
-    SQLite; MySQL; Postgres;
+    SQLite; MySQL; Postgres; BigQuery
   }
   subgraph cluster_backends {
     label = "Interfaces";
-    RSQLite; RMySQL; RPostgres; RODBC; ODBC;
+    RSQLite; RMySQL; RPostgres; RODBC; ODBC; bigrquery
   }
   subgraph cluster_packages {
     label = "R packages";
     dplyr; archivist; biglm; BatchJobs;
   }
   subgraph cluster_users {
-    label = "R scripts";
+    label = "R users";
     Alice; Bob; Charlie;
   }
 }

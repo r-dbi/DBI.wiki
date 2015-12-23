@@ -11,9 +11,10 @@ digraph {
   ODBC -> MySQL;
   ODBC -> Postgres;
   ODBC -> SQLite [style=dashed];
+  ODBC -> BigQuery;
   subgraph cluster_dbms {
     label = "DBMS";
-    SQLite; MySQL; Postgres;
+    SQLite; MySQL; Postgres; BigQuery
   }
   subgraph cluster_backends {
     label = "Interfaces";
@@ -24,7 +25,7 @@ digraph {
     dplyr; archivist; biglm; BatchJobs;
   }
   subgraph cluster_users {
-    label = "R scripts";
+    label = "R users";
     Alice; Bob; Charlie;
   }
 }
