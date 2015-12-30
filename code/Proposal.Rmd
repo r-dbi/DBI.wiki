@@ -112,7 +112,7 @@ The two parts influence each other, therefore the timeline below can only be a r
 - Resolve known technical issues with existing DBI backends
     - Example: Connectivity and character problems on some operating systems
 - Automated tests on Linux, Windows and OS X
-    - Preferably, the automated tests should use the new r-hub infrastructure sponsored by the R consortium.  Database support (MySQL and Postgres) does not seem to be part of the r-hub proposal, but can be contributed in the scope of this project.  Gábor Csardi, who is implementing r-hub, has signaled interest in including database support in r-hub.
+    - Preferably, the automated tests should use the new r-hub infrastructure sponsored by the R consortium.  Database support (MySQL and Postgres) does not seem to be part of the r-hub proposal, but can be contributed in the scope of this project.  Gábor Csardi, who is implementing r-hub, has signaled interest in including database support.
 
 
 ## Week 6-9: DBI, DBItest, and RKazam
