@@ -6,7 +6,7 @@ digraph {
   DBI -> RMySQL;
   DBI -> RPostgres;
   DBI -> RODBCDBI;
-  DBI -> RBigQuery;
+  DBI -> bigrquery;
   biglm -> DBI;
   biglm -> RODBC;
   Alice -> DBI;
@@ -17,14 +17,14 @@ digraph {
   RMySQL -> MySQL;
   RPostgres -> Postgres;
   RODBCDBI -> RODBC;
-  RBigQuery -> BigQuery;
+  bigrquery -> BigQuery;
   RODBC -> ODBC;
   ODBC -> MySQL;
   ODBC -> Postgres;
   ODBC -> BigQuery;
 
   RODBCDBI [style=dashed];
-  RBigQuery [style=dashed];
+  bigrquery [style=dashed];
   subgraph cluster_dbms {
     label = "DBMS";
     labelloc = "b";
@@ -33,7 +33,7 @@ digraph {
   subgraph cluster_backends {
     label = "DBI backends";
     labelloc = "b";
-    RSQLite; RMySQL; RPostgres; RODBCDBI; RBigQuery;
+    RSQLite; RMySQL; RPostgres; RODBCDBI; bigrquery;
   }
   subgraph cluster_packages {
     label = "R packages";
