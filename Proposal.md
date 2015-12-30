@@ -6,15 +6,15 @@ Problem
 
 > What problem do you want to solve?
 
-Getting data in and out of R is a minor but very important part of a statistician’s or data scientist’s work. Ideally, the data are packaged as R package (Wickham 2014; Friendly 2015); however, in the majority of cases one has to deal with third-party data sources. Using a database for storing and retrieving data is often the only feasible option with today’s ever-growing data. Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite ((<span class="citeproc-not-found" data-reference-id="RSQLite">**???**</span>)), MySQL ((<span class="citeproc-not-found" data-reference-id="RSQLite">**???**</span>)), PostgreSQL ((<span class="citeproc-not-found" data-reference-id="RPostgreSQL">**???**</span>)), or MonetDB ((<span class="citeproc-not-found" data-reference-id="MonetDB.R">**???**</span>)), and proprietary like Oracle ((<span class="citeproc-not-found" data-reference-id="ROracle">**???**</span>)) or Microsoft SQL Server ((<span class="citeproc-not-found" data-reference-id="RSQLServer">**???**</span>)). All of the examples above are so-called *DBI backends*.
+Getting data in and out of R is a minor but very important part of a statistician’s or data scientist’s work. Ideally, the data are packaged as R package (Wickham 2014; Friendly 2015); however, in the majority of cases one has to deal with third-party data sources. Using a database for storing and retrieving data is often the only feasible option with today’s ever-growing data. Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite (Wickham, James, and Falcon 2014), MySQL (Wickham, James, and Falcon 2014), PostgreSQL (Conway et al. 2013), or MonetDB (Muehleisen and Damico 2015), and proprietary like Oracle (Mukhin, James, and Luciani 2015) or Microsoft SQL Server (Costigan and Project 2014). All of the examples above are so-called *DBI backends*.
 
-DBI is R’s native *DataBase Interface*: a set of virtual functions declared in the `DBI` package ((<span class="citeproc-not-found" data-reference-id="DBI">**???**</span>)). A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
+DBI is R’s native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (Databases 2014). A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
 
 ![Figure 1: No common interface](no-interface.png)
 
 Figure 1: No common interface
 
-With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one. Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start. Examples are ODBC, JDBC, or OLE DB; e.g., the `RODBC` package ((<span class="citeproc-not-found" data-reference-id="RODBC">**???**</span>)) offers ODBC access from R. However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
+With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one. Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start. Examples are ODBC, JDBC, or OLE DB; e.g., the `RODBC` package (Ripley and Lapsley 2015) offers ODBC access from R. However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
 
 ![Figure 2: DBI interface](dbi-interface.png)
 
@@ -22,7 +22,7 @@ Figure 2: DBI interface
 
 > This section should include a brief summary of existing work, such as other packages.
 
-The contract for DBI’s virtual functions is defined only in their R documentation, this definition is often imprecise. The `DBItest` package ((<span class="citeproc-not-found" data-reference-id="DBItest">**???**</span>)) is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance. Among other topics, the tests cover:
+The contract for DBI’s virtual functions is defined only in their R documentation, this definition is often imprecise. The `DBItest` package (M<span>ü</span>ller 2015) is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance. Among other topics, the tests cover:
 
 -   Behavior and return values of the DBI functions
 -   Data type transformation and preservation
@@ -34,7 +34,7 @@ Using this package for currently existing backends to SQLite, MySQL and PostgreS
 
 > Why is it a problem? Who does it affect?
 
-Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `dplyr` ((<span class="citeproc-not-found" data-reference-id="dplyr">**???**</span>)), `biglm` ((<span class="citeproc-not-found" data-reference-id="biglm">**???**</span>)), or `TSdbi` ((<span class="citeproc-not-found" data-reference-id="TSdbi">**???**</span>)), as well as for the casual user. Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
+Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `dplyr` (Wickham and Francois 2015), `biglm` (Lumley 2013), or `TSdbi` (Gilbert 2015), as well as for the casual user. Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
 
 Perfect consistency will be difficult to achieve, e.g., the level of support for the `boolean` or `timestamp` data type varies between DBMS. DBI should be defined so that it allows implementing backends to as many DBMS as possible, with as few inconsistencies as possible, offering good support for R’s basic data types. Recently, the `DBI` package has seen a few modifications towards a more simplistic and robust design, which is helpful in that process.
 
@@ -172,6 +172,28 @@ Open questions
 References
 ==========
 
+Conway, Joe, Dirk Eddelbuettel, Tomoaki Nishiyama, Sameer Kumar Prayaga, and Neil Tiffin. 2013. *RPostgreSQL: R Interface to the PostgreSQL Database System*. <https://CRAN.R-project.org/package=RPostgreSQL>.
+
+Costigan, Imanuel, and The jTDS Project. 2014. *RSQLServer: SQL Server R Database Interface (DBI)*. <https://CRAN.R-project.org/package=RSQLServer>.
+
+Databases, R Special Interest Group on. 2014. *DBI: R Database Interface*. <https://CRAN.R-project.org/package=DBI>.
+
 Friendly, Michael. 2015. *Lahman: Sean Lahman’s Baseball Database*. <https://CRAN.R-project.org/package=Lahman>.
 
+Gilbert, Paul. 2015. *TSdbi: Time Series Database Interface*. <https://CRAN.R-project.org/package=TSdbi>.
+
+Lumley, Thomas. 2013. *Biglm: Bounded Memory Linear and Generalized Linear Models*. <https://CRAN.R-project.org/package=biglm>.
+
+Muehleisen, Hannes, and Anthony Damico. 2015. *MonetDB.R: Connect MonetDB to R*. <https://CRAN.R-project.org/package=MonetDB.R>.
+
+Mukhin, Denis, David A. James, and Jake Luciani. 2015. *ROracle: OCI Based Oracle Database Interface for R*. <https://CRAN.R-project.org/package=ROracle>.
+
+M<span>ü</span>ller, Kirill. 2015. *DBItest: Testing “DBI” Back Ends*.
+
+Ripley, Brian, and Michael Lapsley. 2015. *RODBC: ODBC Database Access*. <https://CRAN.R-project.org/package=RODBC>.
+
 Wickham, Hadley. 2014. *Nycflights13: Data About Flights Departing NYC in 2013.* <https://CRAN.R-project.org/package=nycflights13>.
+
+Wickham, Hadley, and Romain Francois. 2015. *Dplyr: A Grammar of Data Manipulation*. <https://CRAN.R-project.org/package=dplyr>.
+
+Wickham, Hadley, David A. James, and Seth Falcon. 2014. *RSQLite: SQLite Interface for R*. <https://CRAN.R-project.org/package=RSQLite>.
