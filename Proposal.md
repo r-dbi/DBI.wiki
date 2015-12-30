@@ -1,8 +1,5 @@
-Improving DBI
-=============
-
 Problem
--------
+=======
 
 > What problem do you want to solve?
 
@@ -43,7 +40,7 @@ Perfect consistency will be difficult to achieve, e.g., the level of support for
 A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R, for both end users and package authors. The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency. DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS. Should the need arise to modify the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion. New DBI backends do not need to be implemented from scratch anymore: A fully DBI-compatible boilerplate package (`RKazam`) will be created, with placeholders to be filled in by the backend implementer. Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
 
 Plan
-----
+====
 
 > How are you going to solve the problem? Include the concrete actions you will take and an estimated timeline.
 
@@ -54,7 +51,8 @@ The work can be conceptually divided into two parts:
 
 The two parts influence each other, therefore the timeline below can only be a rough outline. Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
 
-### Week 1-2: Setup
+Week 1-2: Setup
+---------------
 
 -   Initial blog post
 -   Contact maintainers of reverse dependencies
@@ -63,14 +61,16 @@ The two parts influence each other, therefore the timeline below can only be a r
     -   Parametrized queries
     -   Schemas
 
-### Week 3-5: Baseline
+Week 3-5: Baseline
+------------------
 
 -   Resolve known technical issues with existing DBI backends
     -   Example: Connectivity and character problems on some operating systems
 -   Automated tests on Linux, Windows and OS X
     -   Preferably, the automated tests should use the new r-hub infrastructure sponsored by the R consortium. Database support (MySQL and Postgres) does not seem to be part of the r-hub proposal, but can be contributed in the scope of this project. Gábor Csardi, who is implementing r-hub, has signaled interest in including database support in r-hub.
 
-### Week 6-9: DBI, DBItest, and RKazam
+Week 6-9: DBI, DBItest, and RKazam
+----------------------------------
 
 -   Finalize the design of the DBI in underspecified areas
     -   Fix open GitHub issues in `DBI`
@@ -81,26 +81,30 @@ The two parts influence each other, therefore the timeline below can only be a r
 -   Work close with the maintainers of other existing backends towards full DBI consistency, planning CRAN release close to the end of the project
 -   Implement the `RKazam` boilerplate package
 
-### Week 10-13: MySQL
+Week 10-13: MySQL
+-----------------
 
 -   Fix open GitHub issues in `RMySQL`
 -   Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
 -   Check of reverse CRAN dependencies
 -   Communicate `RMySQL` as role model for other backends
 
-### Week 14-17: PostgreSQL
+Week 14-17: PostgreSQL
+----------------------
 
 -   Fix open GitHub issues in `RPostgres`
 -   Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
 -   Check of reverse CRAN dependencies
 
-### Week 18-21: SQLite
+Week 18-21: SQLite
+------------------
 
 -   Fix open GitHub issues in `RSQLite`
 -   Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
 -   Check of reverse CRAN dependencies
 
-### Week 22-24: Dissemination
+Week 22-24: Dissemination
+-------------------------
 
 -   Stabilization
 -   CRAN release, jointly with the maintainers of other existing backends
@@ -129,7 +133,7 @@ Unlikely:
     -   Implement workarounds or document deficiencies for stable versions
 
 Help requested
---------------
+==============
 
 > What can we do to help you?
 
@@ -144,7 +148,7 @@ Based on the timeline and the feature description, I’d like to ask for USD 50�
 -   Establish contact with other database vendors who wish to implement a DBI backend, or establish full DBI consistency or otherwise improve an existing backend.
 
 Dissemination
--------------
+=============
 
 > How will you ensure that your work is available to the widest number of people? How will host your code so that others can contribute?
 
@@ -159,12 +163,12 @@ The existing licensing model will be maintained (LGPL for `DBI` and `DBItest`, G
 The most important artifact will be the written DBI specification, derived from the centralized DBI testing code, in the form of an R package vignette and submitted to the “R journal” or a similar venue. If funding allows, I’ll be happy to present the work at the useR! (or a similar) conference. Two blog posts for the R consortium blog will complement this.
 
 About the author
-----------------
+================
 
 …
 
 Open questions
---------------
+==============
 
 -   DBMS hosting?
 -   Testing different DBMS versions?
