@@ -8,7 +8,40 @@ output:
     pandoc_args: [
       "--smart"
     ]
+bibliography: knitcitations.bib
 ---
+
+```{r echo=FALSE}
+knitcitations::cite_options("pandoc")
+import::from(magrittr, "%>%")
+
+fix_author <- function(x) {
+  x <- unclass(x)
+  
+  x[[1]]$given <- gsub("^'", "", x[[1]]$given)
+  x[[1]]$family <- gsub("'$", "", x[[1]]$family)
+
+  structure(x, class = "person")
+}
+
+clean_citation <- function(x) {
+  x <- 
+    citation(x) %>%
+    unclass
+  
+  x[[1]]$author <- lapply(x[[1]]$author, fix_author)
+  
+  x %>% 
+    structure(class = c("citation", "bibentry"))
+}
+
+citep_pkg <- function(...) {
+  pkg <- c(...)
+  pkg <- lapply(pkg, clean_citation)
+  knitcitations::citep(pkg)
+}
+```
+
 
 # Improving DBI
 
@@ -16,7 +49,7 @@ output:
 
 > What problem do you want to solve?
 
-Getting data in and out of R is a minor but very important part of a statistician's or data scientist's work.  Ideally, the data are packaged as R package (@nycflights13, @lahman); however, in the majority of cases one has to deal with third-party data sources.  Using a database for storing and retrieving data is often the only feasible option with today's ever-growing data.  Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite (@RSQLite), MySQL (@RSQLite), PostgreSQL (@RPostgreSQL), or MonetDB (@MonetDB.R), and proprietary like Oracle (@ROracle) or Microsoft SQL Server (@RSQLServer).  All of the examples above are so-called *DBI backends*.
+Getting data in and out of R is a minor but very important part of a statistician's or data scientist's work.  Ideally, the data are packaged as R package `r citep_pkg("nycflights13", "Lahman")`; however, in the majority of cases one has to deal with third-party data sources.  Using a database for storing and retrieving data is often the only feasible option with today's ever-growing data.  Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite (@RSQLite), MySQL (@RSQLite), PostgreSQL (@RPostgreSQL), or MonetDB (@MonetDB.R), and proprietary like Oracle (@ROracle) or Microsoft SQL Server (@RSQLServer).  All of the examples above are so-called *DBI backends*.
 
 DBI is R's native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (@DBI).  A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
 
@@ -188,3 +221,10 @@ The most important artifact will be the written DBI specification, derived from 
 
 - DBMS hosting?
 - Testing different DBMS versions?
+
+
+# References {.unnumbered}
+
+```{r echo=FALSE, message=FALSE, cache=FALSE}
+knitcitations::write.bibtex()
+```
