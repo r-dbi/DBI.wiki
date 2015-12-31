@@ -46,7 +46,7 @@ Week 1-2: Setup
 
 -   Initial blog post
 -   Contact maintainers of reverse dependencies
--   Discuss important design issues on R-SIG-DB and GitHub
+-   Discuss important design issues on R-sig-DB and GitHub
     -   Date, time and timestamp variables
     -   Parametrized queries
     -   Schemas
@@ -125,7 +125,7 @@ Beyond this project, I’d be happy to work with other database vendors who wish
 Dissemination
 =============
 
-The work will be continuously uploaded to GitHub, tested on r-hub (subject to availability, fallback to Travis-CI and AppVeyor), and released to CRAN at the end of the project. GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way. Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project. Furthermore, important design discussions will be discussed on the R-SIG-DB mailing list and on GitHub.
+The work will be continuously uploaded to GitHub, tested on r-hub (subject to availability, fallback to Travis-CI and AppVeyor), and released to CRAN at the end of the project. GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way. Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project. Furthermore, important design discussions will be discussed on the R-sig-DB mailing list and on GitHub.
 
 The existing licensing model will be maintained (LGPL for `DBI` and `DBItest`, GPL for the DBI backends).
 
