@@ -148,25 +148,15 @@ The two parts influence each other, therefore the timeline below can only be a r
 - Reserve for unexpected problems with any of the DBI backends, DBMS, or continuous integration systems involved
 
 
-# Failure modes and recovery
+## Failure modes and recovery
 
-- Lacking cooperation on behalf of maintainers of dependent packages
-    - Proposal for follow-up project(s)
-- Lacking cooperation on behalf of the reporters of GitHub issues
-    - Consider issue resolved
-- Hardware failure
-    - Reserve funds/warranty for replacement of broken equipment
-    - Frequent push to GitHub and backup to external storage
-- Failure to add database support to r-hub
-    - Fallback to Travis-CI and Appveyor, which already offer support for MySQL and Postgres out of the box
+The success of the project also depends on the cooperation of maintainers of dependent packages, and original reporters of GitHub issues.  They will be involved at a very early stage of the project, in the hope that a consensus can be reached on critical design and scheduling issues (for dependent packages), and that all necessary information is available when needed (for GitHub issues).  In the unfortunate case of weak cooperation, it might become necessary to postpone the release and resolve problems with dependent packages in a follow-up project.  If a GitHub issue cannot be replicated without further input, and this input is not provided, the issue will be considered resolved after a grace period.
 
-Unlikely:
+Should it turn out to be very difficult to add database support to r-hub when it is needed, there is always the option to fall back to Travis-CI and Appveyor, which already offer support for MySQL and Postgres out of the box.
 
-- Lacking community support
-    - The packages involved seem to be very popular
-- Software defects in upstream dependencies
-    - Work with upstream maintainers on resolving the issues
-    - Implement workarounds or document deficiencies for stable versions
+The effects of potential hardware failure are alleviated by the reservation of funds and/or warranty, to allow for quick replacement of broken equipment.  Data recovery is guaranteed by frequent pushes to GitHub and backup to external storage.
+
+In the unlikely case of software defects in upstream dependencies (mostly DBMS client libraries), I intend to work with upstream maintainers on resolving the issues, and implement workarounds or document deficiencies for stable versions.
 
 
 # Help requested
