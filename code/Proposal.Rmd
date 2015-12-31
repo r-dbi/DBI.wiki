@@ -189,7 +189,7 @@ The most important artifact will be the written DBI specification, derived from 
 
 # About the author
 
-...
+I have a background in computer science, currently working as a scientific assistant at the IVT, ETH Zurich, and as freelance IT consultant.  With more than 20 years of programming experience (mostly C++), I am using R for data processing and statistical modeling since 2012.  During this time I contributed numerous patches to various R packages, co-maintained the `tikzDevice` and `ProjectTemplate` packages, and implemented a few of my own, most notably the `DBItest` package for testing DBI backends.  My *r-appveyor* script helps automated testing of R packages on Windows. From previous projects, I have gained experience with PostgreSQL and Microsoft SQL Server.
 
 
 # References {.unnumbered}
