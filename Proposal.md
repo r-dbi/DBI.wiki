@@ -15,7 +15,7 @@ With a common interface, users need to memoize only one set of functions, and it
 
 Figure 2: DBI interface
 
-The contract for DBI’s virtual functions is defined only in their R documentation, this definition is often imprecise. The `DBItest` package (`DBItest`: M<span>ü</span>ller (2015)) is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance. Among other topics, the tests cover:
+The contract for DBI’s virtual functions is defined only in their R documentation, this definition is often imprecise. The package `DBItest` (M<span>ü</span>ller 2015) is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance. Among other topics, the tests cover:
 
 -   Behavior and return values of the DBI functions
 -   Data type transformation and preservation
@@ -41,7 +41,7 @@ The work can be conceptually divided into two parts:
 
 The two parts influence each other, therefore the timeline below can only be a rough outline. Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
 
-Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `RPostgreSQL` (Conway et al. 2013) (on CRAN, unchanged since early 2013), and `RPostgres` (Wickham 2015) (a reimplementation that uses `Rcpp` (Eddelbuettel and François 2011; Eddelbuettel 2013), actively developed). This proposal focuses on improving `RPostgres`, because it seems to be easier to achieve full DBI compatibility with the more recent code.
+Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `RPostgreSQL` (Conway et al. 2013), on CRAN, unchanged since early 2013, and `RPostgres` (Wickham 2015), a reimplementation that uses `Rcpp` (Eddelbuettel and François 2011; Eddelbuettel 2013), actively developed. This proposal focuses on improving `RPostgres`, because it seems to be easier to achieve full DBI compatibility with the more recent code.
 
 Week 1-2: Setup
 ---------------
