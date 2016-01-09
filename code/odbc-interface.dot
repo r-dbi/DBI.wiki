@@ -9,12 +9,12 @@ digraph {
   Charlie -> RODBC;
   RODBC -> ODBC;
   ODBC -> MySQL;
-  ODBC -> Postgres;
+  ODBC -> PostgreSQL;
   ODBC -> SQLite [style=dashed];
   ODBC -> BigQuery;
   subgraph cluster_dbms {
     label = "DBMS";
-    SQLite; MySQL; Postgres; BigQuery
+    SQLite; MySQL; PostgreSQL; BigQuery
   }
   subgraph cluster_backends {
     label = "Interfaces";

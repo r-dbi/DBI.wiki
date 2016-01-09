@@ -4,7 +4,7 @@ digraph {
   archivist -> DBI;
   DBI -> RSQLite;
   DBI -> RMySQL;
-  DBI -> RPostgres;
+  DBI -> RPostgreSQL;
   DBI -> RODBCDBI;
   DBI -> bigrquery;
   biglm -> DBI;
@@ -15,12 +15,12 @@ digraph {
   Charlie -> RODBC;
   RSQLite -> SQLite;
   RMySQL -> MySQL;
-  RPostgres -> Postgres;
+  RPostgreSQL -> PostgreSQL;
   RODBCDBI -> RODBC;
   bigrquery -> BigQuery;
   RODBC -> ODBC;
   ODBC -> MySQL;
-  ODBC -> Postgres;
+  ODBC -> PostgreSQL;
   ODBC -> BigQuery;
 
   RODBCDBI [style=dashed];
@@ -28,12 +28,12 @@ digraph {
   subgraph cluster_dbms {
     label = "DBMS";
     labelloc = "b";
-    SQLite; MySQL; Postgres; BigQuery
+    SQLite; MySQL; PostgreSQL; BigQuery
   }
   subgraph cluster_backends {
     label = "DBI backends";
     labelloc = "b";
-    RSQLite; RMySQL; RPostgres; RODBCDBI; bigrquery;
+    RSQLite; RMySQL; RPostgreSQL; RODBCDBI; bigrquery;
   }
   subgraph cluster_packages {
     label = "R packages";
