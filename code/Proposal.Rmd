@@ -1,7 +1,7 @@
 ---
 title: "Improving DBI"
 author: "Kirill Müller"
-date: "December 30, 2015"
+date: "January 9, 2016"
 output:
   md_document:
     variant: markdown_github
