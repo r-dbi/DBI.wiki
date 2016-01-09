@@ -37,8 +37,31 @@ clean_citation <- function(x) {
 
 citep_pkg <- function(...) {
   pkg <- c(...)
-  pkg <- lapply(pkg, clean_citation)
-  knitcitations::citep(pkg)
+  paste0(
+    "(",
+    paste(
+      sapply(
+        pkg,
+        function(x) {
+          paste0("`", x, "`: ", knitcitations::citet(clean_citation(x)))
+        }
+      ),
+      collapse = "; "),
+    ")"
+  )
+}
+
+citet_pkg <- function(...) {
+  pkg <- c(...)
+  paste(
+    sapply(
+      pkg,
+      function(x) {
+        paste0("`", x, "` ", knitcitations::citep(clean_citation(x)))
+      }
+    ),
+    collapse = "; "
+  )
 }
 ```
 
@@ -53,7 +76,7 @@ DBI is R's native *DataBase Interface*: a set of virtual functions declared in t
 
 Figure 1: No common interface
 
-With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start.  Examples are ODBC, JDBC, or OLE DB; e.g., the `RODBC` package `r citep_pkg("RODBC")` offers ODBC access from R.  However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
+With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start.  Examples are ODBC, JDBC, or OLE DB; e.g., package `r citet_pkg("RODBC")` offers ODBC access from R.  However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
 
 ![Figure 2: DBI interface](dbi-interface.png)
 
@@ -70,7 +93,7 @@ The contract for DBI's virtual functions is defined only in their R documentatio
 
 Using this package for currently existing backends to SQLite, MySQL and PostgreSQL has led to the discovery of about 40 different inconsistencies and software defects in all of the areas mentioned above.  Consequently, it is more than likely that the behavior of most other DBI backends will also be inconsistent or even faulty, especially in corner cases.
 
-Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `dplyr` `r citep_pkg("dplyr")`, `biglm` `r citep_pkg("biglm")`, or `TSdbi` `r citep_pkg("TSdbi")`, as well as for the casual user.  Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
+Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `r citet_pkg("dplyr")`, `r citet_pkg("biglm")`, or `r citet_pkg("TSdbi")`, as well as for the casual user.  Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
 
 Perfect consistency will be difficult to achieve, e.g., the level of support for the `boolean` or `timestamp` data type varies between DBMS.  DBI should be defined so that it allows implementing backends to as many DBMS as possible, with as few inconsistencies as possible, offering good support for R's basic data types.  Recently, the `DBI` package has seen a few modifications towards a more simplistic and robust design, which is helpful in that process.
 
@@ -86,7 +109,7 @@ The work can be conceptually divided into two parts:
 
 The two parts influence each other, therefore the timeline below can only be a rough outline.  Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
 
-Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r citep_pkg("RPostgreSQL")` (on CRAN, unchanged since early 2013), and `r citep_pkg("RPostgres")` (a reimplementation that uses `r citep_pkg("Rcpp")`, actively developed).  This proposal focuses on improving `RPostgres`, because it seems to be easier to achieve full DBI compatibility with the more recent code.
+Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r citet_pkg("RPostgreSQL")` (on CRAN, unchanged since early 2013), and `r citet_pkg("RPostgres")` (a reimplementation that uses `r citet_pkg("Rcpp")`, actively developed).  This proposal focuses on improving `RPostgres`, because it seems to be easier to achieve full DBI compatibility with the more recent code.
 
 
 
