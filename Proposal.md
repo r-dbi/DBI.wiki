@@ -9,7 +9,7 @@ DBI is R’s native *DataBase Interface*: a set of virtual functions declared in
 
 Figure 1: No common interface
 
-With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one. Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start. Examples are ODBC, JDBC, or OLE DB; e.g., package `RODBC` (Ripley and Lapsley 2015) offers ODBC access from R. However, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
+With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one. Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start. ODBC and JDBC are two such interfaces for C and Java, respectively; the packages `RODBC` (Ripley and Lapsley 2015) and `RJDBC` (Urbanek 2016) wrap these interfaces again to offer access from R. In contrast, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
 
 ![Figure 2: DBI interface](dbi-interface.png)
 
@@ -36,7 +36,7 @@ Plan
 
 The work can be conceptually divided into two parts:
 
-1.  Finalization of the DBI specification, and creation/finalization of a corresponding centralized test, and a boilerplate for DBI backends.
+1.  Creation of the DBI specification, the corresponding centralized test, and the boilerplate for DBI backends.
 2.  Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
 
 The two parts influence each other, therefore the timeline below can only be a rough outline. Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
@@ -76,7 +76,7 @@ Week 6-9: DBI, DBItest, and RKazam
     -   Fix open GitHub issues in `DBItest`
     -   Specification = documentation of tester functions
 -   Check of reverse CRAN dependencies
--   Work close with the maintainers of other existing backends towards full DBI consistency, planning CRAN release close to the end of the project
+-   Work closely with the maintainers of other existing backends towards full DBI consistency, planning CRAN release close to the end of the project
 -   Implement the `RKazam` boilerplate package
 
 Week 10-13: MySQL
@@ -92,7 +92,6 @@ Week 14-17: PostgreSQL
 
 -   Fix open GitHub issues in `RPostgres`
 -   Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
--   Check of reverse CRAN dependencies
 
 Week 18-21: SQLite
 ------------------
@@ -124,7 +123,7 @@ In the unlikely case of software defects in upstream dependencies (mostly DBMS c
 Help requested
 ==============
 
-I’d like to ask for financial support for the implementation of the project and for attending one conference to present the results. Only open-source operating systems and DBMS will be used on site, therefore no licensing fees are expected.
+I’d like to ask for financial support for the implementation of the project and for attending one conference to present the results. Only open-source operating systems and DBMS will be required locally, therefore no licensing fees are expected.
 
 Based on the timeline and the feature description, I’d like to ask for USD 50’000 to cover the implementation costs. It would be great if 20% could be paid up front, 40% after week 13 (implementation of `RMySQL` backend), and the rest upon finalization and approval of the project. I will provide the equipment, and reserve a part of the up-front payment to cover potential costs for replacement/repair. It would be great to present the work at an R conference (e.g., useR! 2017), I’d also like to ask for reimbursement of the conference fee, accomodation, and transportation (approx. USD 1’500).
 
@@ -145,6 +144,11 @@ About the author
 ================
 
 I have a background in computer science, currently working as a scientific assistant at the IVT, ETH Zurich, and as freelance IT consultant. With more than 20 years of programming experience (mostly C++), I am using R for data processing and statistical modeling since 2012. During this time I contributed numerous patches to various R packages, co-maintained the `tikzDevice` and `ProjectTemplate` packages, and implemented a few of my own, most notably the `DBItest` package for testing DBI backends. My *r-appveyor* script helps automated testing of R packages on Windows. From previous projects, I have gained experience with PostgreSQL and Microsoft SQL Server.
+
+Acknowledgements
+================
+
+I would like to thank Henrik Bengtsson, Marcel Boldt, Jason Bryer, Imanuel Costigan, Gábor Csardi, Dirk Eddelbuettel, Paul Gilbert, Hannes Mühleisen, and Hadley Wickham, for their constructive feedback to an earlier draft of this proposal.
 
 References
 ==========
@@ -172,6 +176,8 @@ Mukhin, Denis, David A. James, and Jake Luciani. 2015. *ROracle: OCI Based Oracl
 M<span>ü</span>ller, Kirill. 2015. *DBItest: Testing “DBI” Back Ends*.
 
 Ripley, Brian, and Michael Lapsley. 2015. *RODBC: ODBC Database Access*. <https://CRAN.R-project.org/package=RODBC>.
+
+Urbanek, Simon. 2016. *RJDBC: Provides Access to Databases Through the JDBC Interface*. <http://www.rforge.net/RJDBC/>.
 
 Wickham, Hadley. 2014. *Nycflights13: Data About Flights Departing NYC in 2013.* <https://CRAN.R-project.org/package=nycflights13>.
 
