@@ -1,9 +1,9 @@
 Problem
 =======
 
-Getting data in and out of R is a minor but very important part of a statistician’s or data scientist’s work. Ideally, the data are packaged as R package (Wickham 2014; Friendly 2015); however, in the majority of cases one has to deal with third-party data sources. Using a database for storing and retrieving data is often the only feasible option with today’s ever-growing data. Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite (Wickham, James, and Falcon 2014), MySQL (Wickham, James, and Falcon 2014), PostgreSQL (Conway et al. 2013), or MonetDB (Muehleisen and Damico 2015), and proprietary like Oracle (Mukhin, James, and Luciani 2015) or Microsoft SQL Server (Costigan and Project 2014). All of the examples above are so-called *DBI backends*.
+Getting data in and out of R is a minor but very important part of a statistician’s or data scientist’s work. Ideally, the data are packaged as R package (Wickham 2014; Friendly 2015); however, in the majority of cases one has to deal with third-party data sources. Using a database for storing and retrieving data is often the only feasible option with today’s ever-growing data. Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite (Wickham, James, and Falcon 2014), MySQL (Wickham, James, and Falcon 2014), PostgreSQL (Conway et al. 2013; Wickham 2015), or MonetDB (Muehleisen and Damico 2015), and proprietary like Oracle (Mukhin, James, and Luciani 2015) or Microsoft SQL Server (Costigan and Project 2014). All of the examples above are so-called *DBI backends*.
 
-DBI is R’s native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (Databases 2014). A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
+DBI is R’s native *DataBase Interface*: a set of virtual functions declared in the `DBI` package (Databases 2016). A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
 
 ![Figure 1: No common interface](no-interface.png)
 
@@ -25,7 +25,7 @@ The contract for DBI’s virtual functions is defined only in their R documentat
 
 Using this package for currently existing backends to SQLite, MySQL and PostgreSQL has led to the discovery of about 40 different inconsistencies and software defects in all of the areas mentioned above. Consequently, it is more than likely that the behavior of most other DBI backends will also be inconsistent or even faulty, especially in corner cases.
 
-Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `dplyr` (Wickham and Francois 2015), `biglm` (Lumley 2013), or `TSdbi` (Gilbert 2015), as well as for the casual user. Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
+Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `dplyr` (Wickham and Francois 2016), `biglm` (Lumley 2013), or `TSdbi` (Gilbert 2015), as well as for the casual user. Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
 
 Perfect consistency will be difficult to achieve, e.g., the level of support for the `boolean` or `timestamp` data type varies between DBMS. DBI should be defined so that it allows implementing backends to as many DBMS as possible, with as few inconsistencies as possible, offering good support for R’s basic data types. Recently, the `DBI` package has seen a few modifications towards a more simplistic and robust design, which is helpful in that process.
 
@@ -41,21 +41,28 @@ The work can be conceptually divided into two parts:
 
 The two parts influence each other, therefore the timeline below can only be a rough outline. Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
 
+Note that, for the PostgreSQL DBMS, two DBI backends are currently available: (Conway et al. 2013) (on CRAN, unchanged since early 2013), and (Wickham 2015) (a reimplementation that uses (Eddelbuettel and François 2011; Eddelbuettel 2013), actively developed). This proposal focuses on improving `RPostgres`, because it seems to be easier to achieve full DBI compatibility with the more recent code.
+
 Week 1-2: Setup
 ---------------
 
 -   Initial blog post
 -   Contact maintainers of reverse dependencies
+-   Discuss integration of `RPostgres` and `RPostgreSQL`
 -   Discuss important design issues on R-sig-DB and GitHub
     -   Date, time and timestamp variables
     -   Parametrized queries
     -   Schemas
+    -   Subdivision of DBI into smaller packages to separate SQL from non-SQL DBMS
 
 Week 3-5: Baseline
 ------------------
 
--   Resolve known technical issues with existing DBI backends
-    -   Example: Connectivity and character problems on some operating systems
+-   Review and merge existing pull requests to DBI and the existing backends
+-   Resolve known technical issues with the existing DBI backends
+    -   Connectivity
+    -   Character encoding
+    -   Build configuration
 -   Automated tests on Linux, Windows and OS X
     -   Preferably, the automated tests should use the new r-hub infrastructure sponsored by the R consortium. Database support (MySQL and Postgres) does not seem to be part of the r-hub proposal, but can be contributed in the scope of this project. Gábor Csardi, who is implementing r-hub, has signaled interest in including database support.
 
@@ -64,6 +71,7 @@ Week 6-9: DBI, DBItest, and RKazam
 
 -   Finalize the design of the DBI in underspecified areas
     -   Fix open GitHub issues in `DBI`
+-   Draft of written DBI specification
 -   Implement desired DBI design in the `DBItest` package
     -   Fix open GitHub issues in `DBItest`
     -   Specification = documentation of tester functions
@@ -105,7 +113,7 @@ Week 22-24: Dissemination
 Failure modes and recovery
 --------------------------
 
-The success of the project also depends on the cooperation of maintainers of dependent packages, and original reporters of GitHub issues. They will be involved at a very early stage of the project, in the hope that a consensus can be reached on critical design and scheduling issues (for dependent packages), and that all necessary information is available when needed (for GitHub issues). In the unfortunate case of weak cooperation, it might become necessary to postpone the release and resolve problems with dependent packages in a follow-up project. If a GitHub issue cannot be replicated without further input, and this input is not provided, the issue will be considered resolved after a grace period.
+The success of the project also depends on the cooperation of maintainers of dependent packages, and original reporters of GitHub issues. They will be involved at a very early stage of the project, in the hope that a consensus can be reached on critical design and scheduling issues (for dependent packages), and that all necessary information is available when needed (for GitHub issues). In the unfortunate case of weak cooperation, it might become necessary to break compatibility with dependent packages, or even postpone the release and resolve problems with dependent packages in a follow-up project. If a GitHub issue cannot be replicated without further input, and this input is not provided, the issue will be considered resolved after a grace period.
 
 Should it turn out to be very difficult to add database support to r-hub when it is needed, there is always the option to fall back to Travis-CI and Appveyor, which already offer support for MySQL and Postgres out of the box.
 
@@ -119,6 +127,8 @@ Help requested
 I’d like to ask for financial support for the implementation of the project and for attending one conference to present the results. Only open-source operating systems and DBMS will be used on site, therefore no licensing fees are expected.
 
 Based on the timeline and the feature description, I’d like to ask for USD 50’000 to cover the implementation costs. It would be great if 20% could be paid up front, 40% after week 13 (implementation of `RMySQL` backend), and the rest upon finalization and approval of the project. I will provide the equipment, and reserve a part of the up-front payment to cover potential costs for replacement/repair. It would be great to present the work at an R conference (e.g., useR! 2017), I’d also like to ask for reimbursement of the conference fee, accomodation, and transportation (approx. USD 1’500).
+
+While the open-source DBMS used in this project do not require a license fee, the situation is different for proprietary DBMS such as Microsoft SQL Server, Oracle, or Google BigQuery. In these cases, the R Consortium could support DBI backend maintainers by covering the license and/or hosting fees. The implementation of a centralized service that provides on-demand DBMS instances for testing purposes may be the aim of a small follow-up project.
 
 Beyond this project, I’d be happy to work with other database vendors who wish to implement a DBI backend, or establish full DBI consistency or otherwise improve an existing backend. I would be grateful for any references provided by members of the R Consortium.
 
@@ -145,6 +155,10 @@ Costigan, Imanuel, and The jTDS Project. 2014. *RSQLServer: SQL Server R Databas
 
 Databases, R Special Interest Group on. 2014. *DBI: R Database Interface*. <https://CRAN.R-project.org/package=DBI>.
 
+Eddelbuettel, Dirk. 2013. *Seamless R and C++ Integration with Rcpp*. New York: Springer.
+
+Eddelbuettel, Dirk, and Romain François. 2011. “Rcpp: Seamless R and C++ Integration.” *Journal of Statistical Software* 40 (8): 1–18. <http://www.jstatsoft.org/v40/i08/>.
+
 Friendly, Michael. 2015. *Lahman: Sean Lahman’s Baseball Database*. <https://CRAN.R-project.org/package=Lahman>.
 
 Gilbert, Paul. 2015. *TSdbi: Time Series Database Interface*. <https://CRAN.R-project.org/package=TSdbi>.
@@ -160,6 +174,8 @@ M<span>ü</span>ller, Kirill. 2015. *DBItest: Testing “DBI” Back Ends*.
 Ripley, Brian, and Michael Lapsley. 2015. *RODBC: ODBC Database Access*. <https://CRAN.R-project.org/package=RODBC>.
 
 Wickham, Hadley. 2014. *Nycflights13: Data About Flights Departing NYC in 2013.* <https://CRAN.R-project.org/package=nycflights13>.
+
+———. 2015. *RPostgres: Experimental Rcpp Interface to PostgreSQL.*
 
 Wickham, Hadley, and Romain Francois. 2015. *Dplyr: A Grammar of Data Manipulation*. <https://CRAN.R-project.org/package=dplyr>.
 
