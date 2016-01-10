@@ -25,15 +25,17 @@ digraph {
 
   RODBCDBI [style=dashed];
   bigrquery [style=dashed];
+  DBI [shape=invtriangle];
+
   subgraph cluster_dbms {
     label = "DBMS";
     labelloc = "b";
     SQLite; MySQL; PostgreSQL; BigQuery
   }
   subgraph cluster_backends {
-    label = "DBI backends";
+    label = "DBI and backends";
     labelloc = "b";
-    RSQLite; RMySQL; RPostgreSQL; RODBCDBI; bigrquery;
+    DBI; RSQLite; RMySQL; RPostgreSQL; RODBCDBI; bigrquery;
   }
   subgraph cluster_packages {
     label = "R packages";
