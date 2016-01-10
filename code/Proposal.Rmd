@@ -1,5 +1,5 @@
 ---
-title: "Improving DBI"
+title: "ISC Proposal: Improving DBI"
 author: "Kirill Müller"
 date: "January 9, 2016"
 output:
@@ -68,44 +68,62 @@ citet_pkg <- function(...) {
 
 # Problem
 
-Getting data in and out of R is a minor but very important part of a statistician's or data scientist's work.  Ideally, the data are packaged as R package `r citep_pkg("nycflights13", "Lahman")`; however, in the majority of cases one has to deal with third-party data sources.  Using a database for storage and retrieval is often the only feasible option with today's ever-growing data.  Currently, R offers access to a variety of database engines (DBMS), both open-source like SQLite `r citep_pkg("RSQLite")`, MySQL `r citep_pkg("RSQLite")`, PostgreSQL `r citep_pkg("RPostgreSQL", "RPostgres")`, or MonetDB `r citep_pkg("MonetDB.R")`, and proprietary like Oracle `r citep_pkg("ROracle")` or Microsoft SQL Server `r citep_pkg("RSQLServer")`.  All of the examples above are so-called *DBI backends*.
+Getting data in and out of R is a minor but very important part of a statistician's or data scientist's work.  Ideally, the data are packaged as R package `r citep_pkg("nycflights13", "Lahman")`; however, in the majority of cases one has to deal with third-party data sources.  Using a database for storage and retrieval is often the only feasible option with today's ever-growing data.  At present, R offers access to a variety of database engines (DBMS), both open-source like SQLite `r citep_pkg("RSQLite")`, MySQL `r citep_pkg("RSQLite")`, PostgreSQL `r citep_pkg("RPostgreSQL", "RPostgres")`, or MonetDB `r citep_pkg("MonetDB.R")`, and proprietary like Oracle `r citep_pkg("ROracle")` or Microsoft SQL Server `r citep_pkg("RSQLServer")`.  All of the examples above are so-called *DBI backends*.
 
-DBI is R's native *DataBase Interface*: a set of virtual functions declared in the `DBI` package `r citep_pkg("DBI")`.  A common interface is helpful for both users and backend implementers; Figure 1 outlines the nightmare of no common DBMS interface.
+DBI is R's native *DataBase Interface*: a set of virtual functions declared in the `DBI` package `r citep_pkg("DBI")`.  A common interface is helpful for both users and backend implementers.  Users need to memoize only one set of functions; the more people are familiar with an interface, the easier it is to receive support for it.  Backend developers can focus on functionality instead of design decisions, and have a large base of potential users right from the start.  Below is an illustration of the (hypothetic) nightmare of no common DBMS interface:
 
 ![Figure 1: No common interface](no-interface.png)
 
-Figure 1: No common interface
-
-With a common interface, users need to memoize only one set of functions, and it is much easier to receive support for a popular interface than for a specialized one.  Backend developers can focus on implementing the necessary functionality instead of design decisions, and have a large base of potential users right from the start.  ODBC and JDBC are two such interfaces for C and Java, respectively; the packages `r citet_pkg("RODBC")` and `r citet_pkg("RJDBC")` wrap these interfaces again to offer access from R.  In contrast, DBI backends communicate directly with the DBMS using its API, which saves one communication and transformation layer when comparing to access via external DBMS interfaces (see Figure 2).
+ODBC and JDBC are two such interfaces for C and Java, respectively; the packages `r citet_pkg("RODBC")` and `r citet_pkg("RJDBC")` wrap these interfaces again to offer access from R.  In contrast, DBI backends communicate directly with the DBMS using its API, requiring one communication and transformation layer less (see figure below).
 
 ![Figure 2: DBI interface](dbi-interface.png)
 
-Figure 2: DBI interface
+```{r echo=FALSE}
+zoltak15 <- bibentry(
+  bibtype = "Unpublished",
+  title = "R database connectivity: what did we leave behind?",
+  author = person("Mateusz", "Żółtak"),
+  address = "Aalborg, Denmark",
+  year = 2015,
+  note = "Presentation.",
+  url = "http://user2015.math.aau.dk/contributed_talks#54")
+```
 
 
-The contract for DBI's virtual functions is defined only in their R documentation, this definition is often imprecise.  The package `r citet_pkg("DBItest")` is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance.  Among other topics, the tests cover:
+The contract for DBI's virtual functions is defined only in their R documentation, this definition is often imprecise.  The package `r citet_pkg("DBItest")` is a work in progress, kindly supported by RStudio Inc., that attempts to consolidate the contract by defining a set of test cases that check DBI conformance, as suggested by `r knitcitations::citet(zoltak15)`.  Among other topics, the tests cover:
 
 - Behavior and return values of the DBI functions
 - Data type transformation and preservation
 - Identifier and string quoting rules
-- Prepared queries
+- Parametrized queries
 - Error conditions
 
-Using this package for currently existing backends to SQLite, MySQL and PostgreSQL has led to the discovery of about 40 different inconsistencies and software defects in all of the areas mentioned above.  Consequently, it is more than likely that the behavior of most other DBI backends will also be inconsistent or even faulty, especially in corner cases.
+Using this package for currently existing backends to SQLite, MySQL and PostgreSQL helped identify about 40 different inconsistencies and software defects in all of the areas mentioned above.  Consequently, it is more than likely that the behavior of most other DBI backends will also be inconsistent or even faulty, especially in corner cases.
 
 Inconsistencies between implementations complicate the creation of database-agnostic code, which is of paramount importance both for generic data access packages such as `r citet_pkg("dplyr")`, `r citet_pkg("biglm")`, or `r citet_pkg("TSdbi")`, as well as for the casual user.  Using DBI with different database backends should cause minimal if any friction and the least possible surprise, and above all produce correct results.
 
 Perfect consistency will be difficult to achieve, e.g., the level of support for the `boolean` or `timestamp` data type varies between DBMS.  DBI should be defined so that it allows implementing backends to as many DBMS as possible, with as few inconsistencies as possible, offering good support for R's basic data types.  Recently, the `DBI` package has seen a few modifications towards a more simplistic and robust design, which is helpful in that process.
 
-A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R, for both end users and package authors.  The updated definition will be designed based on the experience with the current DBI implementation, avoiding rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to modify the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New DBI backends do not need to be implemented from scratch anymore: A fully DBI-compatible boilerplate package (`RKazam`) will be created, with placeholders to be filled in by the backend implementer.  Ultimately, a consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
+A clean and testable specification of DBI, and its implementation in existing DBI backends, will improve the quality and reliability of database access from R, for both end users and package authors.  The updated definition will be designed based on the experience with the current DBI implementation, sacrificing rarely used features for the sake of improved consistency.  DBI compatibility can be tested in a fully automated fashion with minimal code; backend maintainers will be encouraged to do so in order to maintain a high standard across DBMS.  Should the need arise to modify the definition in the future, enhancing and adapting the existing centralized tests will allow DBI backend maintainers to update their backends in a test-driven fashion.  New DBI backends do not need to be implemented from scratch anymore: A fully DBI-compatible boilerplate package (`RKazam`) will be created, with placeholders to be filled in by the backend implementer.  Ultimately, consistent and stable access to a variety of data sources will increase productivity whenever database access is required.
 
 
 # Plan
 
 The work can be conceptually divided into two parts:
 
+```{r echo = FALSE}
+db_engines_ranking <- bibentry(
+  bibtype = "Unpublished",
+  author = person("solid IT"),
+  title = "DB-Engines Ranking",
+  year = 2016,
+  note = "Webpage.",
+  url = "http://db-engines.com/en/ranking")
+```
+
+
 1. Creation of the DBI specification, the corresponding centralized test, and the boilerplate for DBI backends.
-2. Improvement of existing DBI backends for three of the [most popular](http://blog.jooq.org/2015/10/15/the-10-most-popular-db-engines-sql-and-nosql-in-2015/) open-source database engines (`RMySQL`, `RPostgres`, and `RSQLite`) to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.
+2. Improvement of existing DBI backends to adhere to this specification to the widest extent possible, clearly documenting the deviation from the specification where it is inevitable.  The focus will be on backends for three of the most popular `r knitcitations::citep(db_engines_ranking)` open-source database engines: `RMySQL`, `RPostgres`, and `RSQLite`.
 
 The two parts influence each other, therefore the timeline below can only be a rough outline.  Each week in the timeline corresponds to 20-24 hours worked, which allows for some flexibility when implementing the project.
 
@@ -115,7 +133,7 @@ Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r
 
 ## Week 1-2: Setup
 
-- Initial blog post
+- Publish first blog post
 - Contact maintainers of reverse dependencies
 - Discuss integration of `RPostgres` and `RPostgreSQL`
 - Discuss important design issues on R-sig-DB and GitHub
@@ -123,16 +141,17 @@ Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r
     - Parametrized queries
     - Schemas
     - Subdivision of DBI into smaller packages to separate SQL from non-SQL DBMS
+    - Server-side execution of R code
 
 
 ## Week 3-5: Baseline
 
-- Review and merge existing pull requests to DBI and the existing backends
+- Review and merge pending pull requests to DBI and the existing backends
 - Resolve known technical issues with the existing DBI backends
     - Connectivity
     - Character encoding
     - Build configuration
-- Automated tests on Linux, Windows and OS X
+- Implement automated tests on Linux, Windows, and OS X
     - Preferably, the automated tests should use the new r-hub infrastructure sponsored by the R consortium.  Database support (MySQL and Postgres) does not seem to be part of the r-hub proposal, but can be contributed in the scope of this project.  Gábor Csardi, who is implementing r-hub, has signaled interest in including database support.
 
 
@@ -140,8 +159,8 @@ Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r
 
 - Finalize the design of the DBI in underspecified areas
     - Fix open GitHub issues in `DBI`
-- Draft of written DBI specification
-- Implement desired DBI design in the `DBItest` package
+- Write draft of DBI specification document
+- Implement DBI specification in the `DBItest` package
     - Fix open GitHub issues in `DBItest`
     - Specification = documentation of tester functions
 - Check of reverse CRAN dependencies
@@ -153,7 +172,7 @@ Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r
 
 - Fix open GitHub issues in `RMySQL`
 - Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
-- Check of reverse CRAN dependencies
+- Check reverse CRAN dependencies
 - Communicate `RMySQL` as role model for other backends
 
 
@@ -161,22 +180,23 @@ Note that, for the PostgreSQL DBMS, two DBI backends are currently available: `r
 
 - Fix open GitHub issues in `RPostgres`
 - Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
+- Work on integrating `RPostgres` and `RPostgreSQL` if required
 
 
 ## Week 18-21: SQLite
 
 - Fix open GitHub issues in `RSQLite`
 - Ensure maximal consistency with DBI by satisfying as many tests as possible from `DBItest`
-- Check of reverse CRAN dependencies
+- Check reverse CRAN dependencies
 
 
 ## Week 22-24: Dissemination
 
-- Stabilization
-- CRAN release, jointly with the maintainers of other existing backends
-- Full written DBI specification
-- Final blog post
-- Reserve for unexpected problems with any of the DBI backends, DBMS, or continuous integration systems involved
+- Stabilize
+- Release to CRAN, jointly with the maintainers of other existing backends
+- Finalize DBI specification document
+- Publish second blog post
+- Reserve time for unexpected problems with any of the DBI backends, DBMS, or continuous integration systems involved
 
 
 ## Failure modes and recovery
@@ -192,32 +212,32 @@ In the unlikely case of software defects in upstream dependencies (mostly DBMS c
 
 # Help requested
 
-I'd like to ask for financial support for the implementation of the project and for attending one conference to present the results.  Only open-source operating systems and DBMS will be required locally, therefore no licensing fees are expected.
+I'd like to ask for financial support for the implementation of the project and for attending one conference to present the results.  Only open-source operating systems and DBMS will be required locally, licensing fees are not an issue.
 
 Based on the timeline and the feature description, I'd like to ask for USD 50'000 to cover the implementation costs.  It would be great if 20% could be paid up front, 40% after week 13 (implementation of `RMySQL` backend), and the rest upon finalization and approval of the project.  I will provide the equipment, and reserve a part of the up-front payment to cover potential costs for replacement/repair.  It would be great to present the work at an R conference (e.g., useR! 2017), I'd also like to ask for reimbursement of the conference fee, accomodation, and transportation (approx. USD 1'500).
 
-While the open-source DBMS used in this project do not require a license fee, the situation is different for proprietary DBMS such as Microsoft SQL Server, Oracle, or Google BigQuery.  In these cases, the R Consortium could support DBI backend maintainers by covering the license and/or hosting fees.  The implementation of a centralized service that provides on-demand DBMS instances for testing purposes may be the aim of a small follow-up project.
+Proprietary DBMS such as Microsoft SQL Server, Oracle, or Google BigQuery, usually require licensing fees, in contrast to open-source DBMS.  In these cases, the R Consortium could support DBI backend maintainers by covering the license and/or hosting fees.  The implementation of a centralized service that provides on-demand DBMS instances for testing purposes may be the aim of a small follow-up project.
 
 Beyond this project, I'd be happy to work with other database vendors who wish to implement a DBI backend, or establish full DBI consistency or otherwise improve an existing backend.  I would be grateful for any references provided by members of the R Consortium.
 
 
 # Dissemination
 
-The work will be continuously uploaded to GitHub, tested on r-hub (subject to availability, fallback to Travis-CI and AppVeyor), and released to CRAN at the end of the project.  GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way.  Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project.  Furthermore, important design discussions will be discussed on the R-sig-DB mailing list and on GitHub.
+The work will be continuously uploaded to GitHub, tested on r-hub (subject to availability, with fallback to Travis-CI and AppVeyor), and released to CRAN at the end of the project.  GitHub seems to be very popular in the R community, its pull request mechanism allows contribution and code review in a very simple and convenient way.  Maintainers of dependent packages (other DBI backends or packages that use DBI) will be contacted and involved in a very early stage of the project.  Furthermore, important design discussions will be discussed on the R-sig-DB mailing list and on GitHub.
 
 The existing licensing model will be maintained (LGPL for `DBI` and `DBItest`, GPL for the DBI backends).
 
 The most important artifact will be the written DBI specification, derived from the centralized DBI testing code, in the form of an R package vignette and submitted to the "R journal" or a similar venue.  If funding allows, I'll be happy to present the work at the useR! (or a similar) conference.  Two blog posts for the R consortium blog will complement this.
 
 
-# About the author
-
-I have a background in computer science, currently working as a scientific assistant at the IVT, ETH Zurich, and as freelance IT consultant.  With more than 20 years of programming experience (mostly C++), I am using R for data processing and statistical modeling since 2012.  During this time I contributed numerous patches to various R packages, co-maintained the `tikzDevice` and `ProjectTemplate` packages, and implemented a few of my own, most notably the `DBItest` package for testing DBI backends.  My *r-appveyor* script helps automated testing of R packages on Windows. From previous projects, I have gained experience with PostgreSQL and Microsoft SQL Server.
-
-
 # Acknowledgements {.unnumbered}
 
 I would like to thank Henrik Bengtsson, Marcel Boldt, Jason Bryer, Imanuel Costigan, Gábor Csardi, Dirk Eddelbuettel, Paul Gilbert, Hannes Mühleisen, and Hadley Wickham, for their constructive feedback to an earlier draft of this proposal.
+
+
+# About the author {.unnumbered}
+
+I have a background in computer science, with more than 20 years of programming experience (mostly C++). I am currently working as a scientific assistant at the IVT, ETH Zurich, and as freelance IT consultant.  I am using R for data processing and statistical modeling since 2012.  During this time I contributed numerous patches to various R packages, co-maintained the `tikzDevice` and `ProjectTemplate` packages, and implemented a few of my own, most notably the `DBItest` package for testing DBI backends.  My *r-appveyor* script helps automated testing of R packages on Windows. From previous projects, I have gained experience with PostgreSQL and Microsoft SQL Server.
 
 
 # References {.unnumbered}
